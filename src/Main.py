@@ -14,7 +14,7 @@ board = QuadBitBoard.QuadBitBoard()
 
 start_time = time.time()
 
-move = AlphaBeta.calculateSolution(board, Constants.WHITE, 8)
+move = AlphaBeta.calculateSolution(board, Constants.WHITE, 3)
 
 print("Solution: " + str(move))
 print("Moves Executed: " + str(board.moveCounterExecution))

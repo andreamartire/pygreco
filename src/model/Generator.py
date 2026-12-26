@@ -91,6 +91,96 @@ class Generator(object):
         MoveCache.put(color, bb, allMoves)
         
         return allMoves
+
+    @staticmethod
+    def isSquareAttacked(bb, square, attackerColor):
+        if attackerColor == Constants.WHITE:
+            enemyPawns = bb.whitePawnsIndexes
+            enemyKnights = bb.whiteKnightIndexes
+            enemyBishops = bb.whiteBitshopsIndexes
+            enemyRooks = bb.whiteRooksIndexes
+            enemyQueens = bb.whiteQueenIndexes
+            enemyKing = bb.whiteKingIndex
+            pawnRowDelta = -1
+        else:
+            enemyPawns = bb.blackPawnsIndexes
+            enemyKnights = bb.blackKnightIndexes
+            enemyBishops = bb.blackBitshopsIndexes
+            enemyRooks = bb.blackRooksIndexes
+            enemyQueens = bb.blackQueenIndexes
+            enemyKing = bb.blackKingIndex
+            pawnRowDelta = 1
+
+        idx = Utils.getPositionByCellBitArray(square)
+        row = idx // 8
+        col = idx % 8
+
+        # Pawn attacks
+        pawnRow = row + pawnRowDelta
+        if 0 <= pawnRow <= 7:
+            if col > 0:
+                pCell = Utils.getCellBitArrayById(pawnRow * 8 + col - 1)
+                if pCell in enemyPawns:
+                    return True
+            if col < 7:
+                pCell = Utils.getCellBitArrayById(pawnRow * 8 + col + 1)
+                if pCell in enemyPawns:
+                    return True
+
+        # Knight attacks
+        for cell in Knight.getMovesArray(square):
+            if cell in enemyKnights:
+                return True
+
+        # King attacks
+        for cell in King.getMovesArray(square):
+            if cell in enemyKing:
+                return True
+
+        occupied = bb.rqk | bb.pbq | bb.nbk
+
+        # Diagonal sliding attacks (bishop / queen)
+        diagMoves = Bitshop.getMovesArray(square)
+        for direction in (Constants.RIGHT_UP, Constants.LEFT_UP, Constants.LEFT_DOWN, Constants.RIGHT_DOWN):
+            for cell in diagMoves[direction]:
+                if occupied & cell:
+                    if cell in enemyBishops or cell in enemyQueens:
+                        return True
+                    break
+
+        # Straight sliding attacks (rook / queen)
+        straightMoves = Rook.getMovesArray(square)
+        for direction in (Constants.RIGHT, Constants.UP, Constants.LEFT, Constants.DOWN):
+            for cell in straightMoves[direction]:
+                if occupied & cell:
+                    if cell in enemyRooks or cell in enemyQueens:
+                        return True
+                    break
+
+        return False
+
+    @staticmethod
+    def isKingInCheck(bb, color):
+        kingIndex = bb.whiteKingIndex if color == Constants.WHITE else bb.blackKingIndex
+        if not kingIndex:
+            return True
+        kingSquare = next(iter(kingIndex))
+        return Generator.isSquareAttacked(bb, kingSquare, Utils.toggle(color))
+
+    @staticmethod
+    def getAllLegalMoves(bb, color, checkCastles=True):
+        pseudoMoves = Generator.getAllPseudoLegalMoves(bb, color, checkCastles)
+        legalMoves = []
+        for move in pseudoMoves:
+            # Never allow capturing a king directly
+            if move.pieceEnd == Constants.KING_CODE:
+                continue
+            bb.executeMove(move)
+            inCheck = Generator.isKingInCheck(bb, color)
+            bb.rollbackLastMove()
+            if not inCheck:
+                legalMoves.append(move)
+        return legalMoves
     
     @staticmethod
     def getKnightMoves(bb, enemyCells, knightIndexes):
@@ -399,7 +489,7 @@ class Generator(object):
             end = len(array) - 1
     
         if end - start < 1:
-            return []
+            return array
     
         idx_pivot = random.randint(start, end)
         i = Generator.sub_partition(array, start, end, idx_pivot)

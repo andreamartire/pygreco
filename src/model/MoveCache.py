@@ -34,6 +34,14 @@ class MoveCache(object):
         return blackCache.get(hashcode)
     
     @staticmethod
+    def clear():
+        whiteCache.clear()
+        blackCache.clear()
+        for i in range(1, 33):
+            cleaningMap[i] = []
+        return
+
+    @staticmethod
     def cleanUnusefulMoves(bb):   
         print("Before. WhiteCache: " + str(len(whiteCache)) + " BlackCache: " + str(len(blackCache)))    
         #remove moves relative to boards with more pieces
