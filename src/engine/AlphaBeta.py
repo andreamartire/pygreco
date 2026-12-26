@@ -93,11 +93,15 @@ class AlphaBeta(object):
     @staticmethod
     def utility(board, currPlayer):    
         if(currPlayer == Constants.WHITE):
-            total = len(board.whitePawnsIndexes) * 1 + len(board.whiteKnightIndexes) * 3 
-            + len(board.whiteBitshopsIndexes) * 3.15 + len(board.whiteRooksIndexes) * 5
-            + len(board.whiteQueenIndexes) * 9 + len(board.whiteKingIndex) * 200
+            total = (
+                len(board.whitePawnsIndexes) * 1 + len(board.whiteKnightIndexes) * 3
+                + len(board.whiteBitshopsIndexes) * 3.15 + len(board.whiteRooksIndexes) * 5
+                + len(board.whiteQueenIndexes) * 9 + len(board.whiteKingIndex) * 200
+            )
         else:
-            total = len(board.blackPawnsIndexes) * 1 + len(board.blackKnightIndexes) * 3
-            + len(board.blackBitshopsIndexes) * 3.15 + len(board.blackRooksIndexes) * 5
-            + len(board.blackQueenIndexes) * 9 + len(board.blackKingIndex) * 200
+            total = (
+                len(board.blackPawnsIndexes) * 1 + len(board.blackKnightIndexes) * 3
+                + len(board.blackBitshopsIndexes) * 3.15 + len(board.blackRooksIndexes) * 5
+                + len(board.blackQueenIndexes) * 9 + len(board.blackKingIndex) * 200
+            )
         return total

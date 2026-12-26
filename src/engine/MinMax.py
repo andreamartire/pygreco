@@ -9,7 +9,7 @@ from model.Generator import Generator
 import copy
 
 def calculateSolution(board, currPlayer, deep):
-    print "MinMaxDecision"
+    print("MinMaxDecision")
     v = -999
     moveDecision = 2
     for move in Generator.getAllPseudoLegalMoves(board, currPlayer, True):

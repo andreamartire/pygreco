@@ -16,9 +16,9 @@ start_time = time.time()
 
 move = AlphaBeta.calculateSolution(board, Constants.WHITE, 8)
 
-print "Solution: " + str(move)
-print "Moves Executed: " + str(board.moveCounterExecution)
-print "Cache Add Counter : " + str(Generator.cacheAddCounter)
-print "Cache Reuse Counter : " + str(Generator.cacheReuseCounter)
+print("Solution: " + str(move))
+print("Moves Executed: " + str(board.moveCounterExecution))
+print("Cache Add Counter : " + str(Generator.cacheAddCounter))
+print("Cache Reuse Counter : " + str(Generator.cacheReuseCounter))
 
 print("--- %s seconds ---" % (time.time() - start_time))

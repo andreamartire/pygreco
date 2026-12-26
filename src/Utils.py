@@ -28,18 +28,18 @@ def getColumn(cellIndex):
 def getRow(cellIndex):
     if(cellIndex < 0 or cellIndex > 63):
         return 
-    return cellIndex / 8 + 1
+    return cellIndex // 8 + 1
 
 #precalculate ordered indexes cells for gui
 def calculateCellIndexesForGui():
-    _cellIndexes = range(56,64)
-    _cellIndexes += range(48,56)
-    _cellIndexes += range(40,48)
-    _cellIndexes += range(32,40)
-    _cellIndexes += range(24,32)
-    _cellIndexes += range(16,24)
-    _cellIndexes += range(8,16)
-    _cellIndexes += range(0,8)
+    _cellIndexes = list(range(56,64))
+    _cellIndexes += list(range(48,56))
+    _cellIndexes += list(range(40,48))
+    _cellIndexes += list(range(32,40))
+    _cellIndexes += list(range(24,32))
+    _cellIndexes += list(range(16,24))
+    _cellIndexes += list(range(8,16))
+    _cellIndexes += list(range(0,8))
     return _cellIndexes
 
 _cellIndexes = calculateCellIndexesForGui()
@@ -57,8 +57,8 @@ def showCellIndexes():
             output = output + "\n"
         if(i < 10):
             output += " "
-        output += `i` + " "
-    print output
+        output += str(i) + " "
+    print(output)
     return
 
 #create bit array with an element for each board's cell
@@ -104,7 +104,7 @@ def showBitArray(bitArray):
             output += "X"
         else:
             output += "-"
-    print output
+    print(output)
     return 
 
 def initPiecesCode():

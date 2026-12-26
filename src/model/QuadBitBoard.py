@@ -315,31 +315,31 @@ class QuadBitBoard(object):
                         output += "K"
                 else:
                     output += "-"
-        print output
+        print(output)
         
         #show indexes
         if(view >= 2):
-            print "White"
+            print("White")
             output = "\tPawn: \t "
             for index in self.whitePawnsIndexes:
                 output += str(Utils.getPositionByCellBitArray(index)) + "  "
-            print output
+            print(output)
             output = "\tKnight:  "
             for index in self.whiteKnightIndexes:
                 output += str(Utils.getPositionByCellBitArray(index)) + "  "
-            print output
+            print(output)
             output = "\tBitshop: "
             for index in self.whiteBitshopsIndexes:
                 output += str(Utils.getPositionByCellBitArray(index)) + "  "
-            print output
+            print(output)
             output = "\tRook: \t "
             for index in self.whiteRooksIndexes:
                 output += str(Utils.getPositionByCellBitArray(index)) + "  "
-            print output
+            print(output)
             output = "\tQueen: \t "
             for index in self.whiteQueenIndexes:
                 output += str(Utils.getPositionByCellBitArray(index)) + "  "
-            print output
+            print(output)
             output = "\tKing: \t "
             for index in self.whiteKingIndex:
                 output += str(Utils.getPositionByCellBitArray(index)) + "  "
@@ -354,29 +354,29 @@ class QuadBitBoard(object):
             else:
                 output += "\n\tNo Queen Castle Right"
             
-            print output
+            print(output)
             
-            print "\nBlack"
+            print("\nBlack")
             output = "\tPawn: \t "
             for index in self.blackPawnsIndexes:
                 output += str(Utils.getPositionByCellBitArray(index)) + "  "
-            print output
+            print(output)
             output = "\tKnight:  "
             for index in self.blackKnightIndexes:
                 output += str(Utils.getPositionByCellBitArray(index)) + "  "
-            print output
+            print(output)
             output = "\tBitshop: "
             for index in self.blackBitshopsIndexes:
                 output += str(Utils.getPositionByCellBitArray(index)) + "  "
-            print output
+            print(output)
             output = "\tRook: \t "
             for index in self.blackRooksIndexes:
                 output += str(Utils.getPositionByCellBitArray(index)) + "  "
-            print output
+            print(output)
             output = "\tQueen: \t "
             for index in self.blackQueenIndexes:
                 output += str(Utils.getPositionByCellBitArray(index)) + "  "
-            print output
+            print(output)
             output = "\tKing: \t "
             for index in self.blackKingIndex:
                 output += str(Utils.getPositionByCellBitArray(index)) + "  "
@@ -398,24 +398,24 @@ class QuadBitBoard(object):
             else:
                 output += "\n\nSide To Move: BLACK"
             
-            print output
+            print(output)
             
         if(view >= 3):
-            print "\nHistory:"
+            print("\nHistory:")
             if(self.moveSize > 0):
                 for i in range(self.moveSize):
-                    print self.moveHistory[i]
+                    print(self.moveHistory[i])
             else:
-                print "No moves"
+                print("No moves")
         
         if(view >= 4):           
-            print "\nRQK"
+            print("\nRQK")
             Utils.showBitArray(self.rqk)          
-            print "\nNBK"
+            print("\nNBK")
             Utils.showBitArray(self.nbk)          
-            print "\nPBQ"
+            print("\nPBQ")
             Utils.showBitArray(self.pbq)          
-            print "\nBLACK"
+            print("\nBLACK")
             Utils.showBitArray(self.black)
         return 
     
